@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.wasm binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.xpi binary
+*.crx binary
+*.zip binary
+*.bcmap binary
+*.pfb binary

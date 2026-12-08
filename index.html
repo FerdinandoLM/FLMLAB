@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1d3a">
+  <title>FLMLAB</title>
+  <link rel="icon" type="image/svg+xml" href="p7m/assets/favicon.svg">
+  <link rel="stylesheet" href="assets/flmlab.css">
+  <script defer src="assets/home.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-filesig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div><div class="eyebrow">UN SERVIZIO OFFERTO DA <a class="home-link" href="https://github.com/ferdinandolm" target="_blank" rel="noopener noreferrer">FERDINANDOLM</a></div><h1>FLMLAB</h1></div>
+    <span class="privacy"><i></i><span id="toolTotal">3</span> strumenti disponibili</span>
+  </header>
+  <div class="home-hero"></div>
+
+  <main class="home-main">
+    <div class="search-card">
+      <label class="search-box">
+        <svg><use href="#i-search"/></svg>
+        <input type="search" id="search" placeholder="Cerca tra gli strumenti, prova &quot;p7m&quot;, &quot;comprimi&quot;, &quot;taglia&quot;…" autocomplete="off" spellcheck="false" aria-label="Cerca strumenti">
+        <kbd>/</kbd>
+      </label>
+      <div class="chips" role="toolbar" aria-label="Categorie">
+        <button class="chip" data-cat="all" aria-pressed="true">Tutti <small></small></button>
+        <button class="chip" data-cat="ufficio" aria-pressed="false">Ufficio <small></small></button>
+        <button class="chip" data-cat="video" aria-pressed="false">Video <small></small></button>
+      </div>
+    </div>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+    <section class="tool-section cat-ufficio" data-section="ufficio">
+      <h2>Ufficio</h2>
+      <div class="tool-grid">
+        <a class="tool-card" href="p7m/" data-k="p7m firma digitale busta estrai cades">
+          <span class="tool-ico"><svg><use href="#i-filesig"/></svg></span>
+          <div><h3>Estrai file P7M <span class="tag srv">server</span></h3><p>Estrai il documento firmato dalle buste .p7m</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="tool-section cat-video" data-section="video">
+      <h2>Video</h2>
+      <div class="tool-grid">
+        <a class="tool-card" href="video/?t=compress" data-k="comprimi riduci peso compressore video bitrate risoluzione">
+          <span class="tool-ico"><svg><use href="#i-gauge"/></svg></span>
+          <div><h3>Compressore video</h3><p>Riduci il peso dei video tramite qualità e risoluzione</p></div>
+        </a>
+        <a class="tool-card" href="video/?t=trim" data-k="taglia trim ritaglia accorcia clip video">
+          <span class="tool-ico"><svg><use href="#i-scissors"/></svg></span>
+          <div><h3>Taglia video</h3><p>Estrai un intervallo da un video: senza perdita o preciso</p></div>
+        </a>
+      </div>
+    </section>
+
+    <p class="empty-state hidden" id="emptyState">Nessuno strumento corrisponde alla ricerca.</p>
+  </main>
+  <footer class="home-footer"><span>FLMLAB</span><span>Un servizio offerto da <a class="footer-link" href="https://github.com/ferdinandolm" target="_blank" rel="noopener noreferrer">FERDINANDOLM</a> &middot; le elaborazioni avvengono sul tuo dispositivo</span></footer>
+</body>
+</html>

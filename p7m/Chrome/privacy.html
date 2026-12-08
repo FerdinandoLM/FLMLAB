@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>Informativa sulla privacy - P7M Preview</title>
+  <meta name="description" content="Informativa sulla privacy dell'estensione P7M Preview / P7M Extractor di FerdinandoLM - FLMLab.com.">
+  <style>
+    :root {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #182033;
+      background: #f5f7fb;
+      line-height: 1.65;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: 48px auto;
+      background: #fff;
+      border: 1px solid #e1e6ef;
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 12px 34px rgba(21, 35, 63, .07);
+    }
+
+    h1, h2 {
+      line-height: 1.25;
+      color: #15233b;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 5vw, 44px);
+    }
+
+    h2 {
+      margin-top: 34px;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    p, li {
+      color: #4d5870;
+    }
+
+    .subtitle {
+      margin-top: 0;
+      color: #6b7690;
+    }
+
+    .notice {
+      margin: 24px 0;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: #eef4ff;
+      border: 1px solid #d2def8;
+      color: #254783;
+    }
+
+    ul {
+      padding-left: 22px;
+    }
+
+    a {
+      color: #294bb8;
+    }
+
+    .meta {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid #e6eaf1;
+      font-size: 14px;
+      color: #778198;
+    }
+
+    footer {
+      text-align: center;
+      color: #7c869c;
+      font-size: 14px;
+      padding: 0 16px 36px;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        margin: 16px auto;
+        padding: 24px 20px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Informativa sulla privacy</h1>
+  <p class="subtitle"><strong>P7M Preview / P7M Extractor</strong> di <a href="https://github.com/FerdinandoLM/" target="_blank" rel="noopener noreferrer">FerdinandoLM</a> - FLMLab.com</p>
+
+  <div class="notice">
+    P7M Preview è progettata per elaborare i documenti localmente nel browser.
+    I file P7M e i documenti estratti non vengono inviati a server di FLMLab.com,
+    non vengono venduti e non vengono condivisi con terze parti.
+  </div>
+
+  <h2>1. Scopo dell'estensione</h2>
+  <p>
+    P7M Preview consente di individuare, acquisire, estrarre e visualizzare documenti
+    firmati digitalmente in formato CAdES (.p7m), inclusi gli allegati disponibili
+    tramite portali PEC e altri siti web.
+  </p>
+
+  <h2>2. Dati trattati</h2>
+  <p>
+    Per svolgere la propria funzione, l'estensione può trattare localmente nel browser:
+  </p>
+  <ul>
+    <li>il contenuto dei file .p7m scelti o aperti dall'utente;</li>
+    <li>il documento contenuto nella busta CAdES;</li>
+    <li>nome del file, tipo MIME, dimensione e impronta SHA-256;</li>
+    <li>URL e informazioni tecniche della richiesta necessarie a individuare o acquisire il file .p7m;</li>
+    <li>contenuti della pagina strettamente necessari a riconoscere un allegato P7M o ad attivare il relativo comando di download.</li>
+  </ul>
+  <p>
+    Questi dati vengono utilizzati esclusivamente per fornire la funzione richiesta
+    dall'utente e non per profilazione, pubblicità, analisi comportamentale o altre finalità.
+  </p>
+
+  <h2>3. Elaborazione locale</h2>
+  <p>
+    L'estrazione e l'analisi dei file P7M avvengono sul dispositivo dell'utente,
+    all'interno del browser. P7M Preview non dispone di un server remoto a cui inviare
+    i documenti per l'elaborazione.
+  </p>
+
+  <h2>4. Memorizzazione temporanea</h2>
+  <p>
+    In alcuni flussi, in particolare quando un allegato viene intercettato da un portale PEC,
+    il file P7M può essere salvato temporaneamente nello spazio di archiviazione locale
+    dell'estensione per consentirne il passaggio al visualizzatore interno.
+    Tale copia rimane sul dispositivo dell'utente e viene rimossa dopo il caricamento
+    nel visualizzatore o quando non è più necessaria.
+  </p>
+  <p>
+    L'estensione non crea archivi remoti dei documenti e non conserva una cronologia
+    dei P7M elaborati su server esterni.
+  </p>
+
+  <h2>5. Permesso di debug</h2>
+  <p>
+    La versione Chrome può utilizzare il permesso <code>debugger</code> esclusivamente
+    quando l'utente richiede esplicitamente l'apertura di un allegato P7M da un sito che
+    avvia un download nativo del browser. Il permesso viene usato per intercettare la
+    singola risposta contenente il P7M, impedirne il download intermedio e aprirlo
+    direttamente nel visualizzatore.
+  </p>
+  <p>
+    L'intercettazione viene avviata in seguito a un'azione dell'utente e viene terminata
+    dopo l'acquisizione del file o allo scadere del relativo timeout. I dati acquisiti
+    non vengono trasmessi a FLMLab.com o ad altri soggetti.
+  </p>
+
+  <h2>6. Trasmissione e condivisione dei dati</h2>
+  <p>P7M Preview non:</p>
+  <ul>
+    <li>vende dati personali o dati utente;</li>
+    <li>trasferisce a terzi i documenti elaborati;</li>
+    <li>utilizza i dati per pubblicità o marketing;</li>
+    <li>utilizza i dati per stabilire affidabilità creditizia o per finalità di prestito;</li>
+    <li>utilizza i dati per finalità non correlate all'estrazione e visualizzazione dei file P7M;</li>
+    <li>utilizza servizi di analytics o tracciamento per monitorare l'attività dell'utente.</li>
+  </ul>
+
+  <h2>7. Comunicazioni personali e credenziali</h2>
+  <p>
+    L'estensione non è progettata per raccogliere il contenuto delle email o delle PEC
+    come comunicazioni personali, né password, credenziali o dati di autenticazione.
+    Quando viene utilizzata all'interno di un portale PEC, accede soltanto agli elementi
+    tecnicamente necessari per individuare e acquisire l'allegato P7M richiesto dall'utente.
+  </p>
+
+  <h2>8. Sicurezza e responsabilità dell'utente</h2>
+  <p>
+    I documenti possono contenere dati personali, riservati o sensibili. Poiché
+    l'elaborazione avviene localmente, l'utente mantiene il controllo dei file sul
+    proprio dispositivo ed è responsabile della loro conservazione e condivisione.
+  </p>
+
+  <h2>9. Verifica della firma digitale</h2>
+  <p>
+    P7M Preview è destinata principalmente all'estrazione e alla consultazione del
+    contenuto delle buste CAdES. Eventuali controlli tecnici sull'integrità del contenuto
+    non sostituiscono un servizio qualificato per la verifica della validità giuridica
+    della firma, della catena di certificazione, della revoca del certificato o della
+    marca temporale.
+  </p>
+
+  <h2>10. Modifiche a questa informativa</h2>
+  <p>
+    La presente informativa potrà essere aggiornata qualora cambino le funzionalità
+    dell'estensione o le modalità di trattamento dei dati. La versione più recente
+    sarà pubblicata a questo stesso indirizzo.
+  </p>
+
+  <h2>11. Contatti</h2>
+  <p>
+    Per informazioni relative a P7M Preview o alla presente informativa è possibile
+    utilizzare i recapiti pubblicati su
+    <a href="https://flmlab.com/" rel="noopener">FLMLab.com</a>.
+  </p>
+
+  <p class="meta">
+    Ultimo aggiornamento: 19 settembre 2026.
+  </p>
+</main>
+
+<footer>
+  P7M Extractor di <a href="https://github.com/FerdinandoLM/" target="_blank" rel="noopener noreferrer">FerdinandoLM</a> - FLMLab.com
+</footer>
+</body>
+</html>

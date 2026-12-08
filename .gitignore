@@ -1,0 +1,24 @@
+# Configurazioni locali generate da cPanel / hosting (contengono path interni)
+php.ini
+
+# File temporanei dei job P7M
+p7m/storage/jobs/*
+!p7m/storage/jobs/.gitkeep
+!p7m/storage/jobs/index.html
+
+# Backup, file di test, segreti e log locali
+*.bak
+*.p7m
+*.pem
+*.key
+*.log
+.env
+.env.*
+
+# File di sistema ed editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
