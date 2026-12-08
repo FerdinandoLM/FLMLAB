@@ -1,10 +1,14 @@
-# Configurazioni locali generate da cPanel / hosting (contengono path interni)
+# Configurazioni e cartelle locali generate da cPanel / hosting
 php.ini
+cgi-bin/
 
-# File temporanei dei job P7M
+# File temporanei dei job P7M (root e alltools)
 p7m/storage/jobs/*
 !p7m/storage/jobs/.gitkeep
 !p7m/storage/jobs/index.html
+alltools/p7m/storage/jobs/*
+!alltools/p7m/storage/jobs/.gitkeep
+!alltools/p7m/storage/jobs/index.html
 
 # Backup, file di test, segreti e log locali
 *.bak

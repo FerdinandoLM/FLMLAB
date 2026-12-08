@@ -1,0 +1,30 @@
+Documenti PDF — changelog
+
+v0.2.2
+- Inclusa OpenCV.js nel pacchetto: non è più necessario aggiungerla manualmente.
+- Adattata la funzione interna createNamedFunction di OpenCV.js per non utilizzare new Function/eval, evitando il blocco della CSP script-src 'self'.
+- Mantenuta la CSP restrittiva senza unsafe-eval.
+- Aggiunta documentazione sulla build OpenCV inclusa.
+
+0.2.0 — motore OpenCV.js
+- Sostituito il rilevamento artigianale con algoritmi classici OpenCV.js.
+- Rilevamento contorni tramite Gaussian blur, Canny, dilatazione e approxPolyDP.
+- Correzione prospettica tramite getPerspectiveTransform e warpPerspective.
+- Nessuna AI, rete neurale, modello ML/DNN o servizio remoto.
+- Dipendenza OpenCV.js locale documentata in assets/vendor/README.txt.
+
+0.1.0 — prima versione MVP
+- Caricamento immagini fronte/retro
+- Rilevamento automatico euristico senza AI
+- Correzione manuale dei quattro vertici
+- Correzione prospettica e anteprima
+- Profili ID-1, carta cartacea aperta/chiusa e personalizzato
+- Esportazione PDF A4 locale
+- Nessuna dipendenza esterna o richiesta di rete
+
+VERSIONE 0.2.1
+- Corretto il caricamento asincrono di OpenCV.js: l'app attende l'inizializzazione del runtime WebAssembly.
+- Il rilevamento attende OpenCV prima di eseguire gli algoritmi, anche se le immagini vengono caricate prima.
+- Aggiunti messaggi di stato e gestione esplicita degli errori 404/caricamento.
+- Eliminato un listener di inizializzazione duplicato.
+- Nessuna AI/ML aggiunta.

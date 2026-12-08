@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/flmlab.css">
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow"><a class="home-link" href="../">FLMLAB</a> &middot; STRUMENTO LOCALE</div><h1>Documenti PDF</h1></div>
+    <span class="privacy"><i></i> Elaborazione sul dispositivo</span>
+  </header>
+  <main>
+    <section class="panel settings">
+      <div class="section-title"><span>01</span><div><h2>Documento</h2><p>Seleziona il formato e importa le fotografie.</p></div></div>
+      <div class="controls-grid">
+        <label>Tipologia<select id="profile"><option value="id1">Carta ID-1 — CIE, tessera sanitaria, patente</option><option value="book-open">Carta d'identità cartacea — aperta</option><option value="book-closed">Carta d'identità cartacea — chiusa</option><option value="custom">Formato personalizzato</option></select></label>
+        <label class="custom-size hidden">Larghezza (mm)<input id="customWidth" type="number" min="20" max="300" step="0.1" value="85.6"></label>
+        <label class="custom-size hidden">Altezza (mm)<input id="customHeight" type="number" min="20" max="300" step="0.1" value="53.98"></label>
+        <label>Impaginazione<select id="layout"><option value="side">Fronte e retro affiancati</option><option value="stack">Fronte e retro sovrapposti</option><option value="separate">Un lato per pagina</option></select></label>
+      </div>
+      <div class="upload-grid">
+        <div class="upload-card"><div class="upload-head"><b>FRONTE</b><span id="frontStatus">Nessuna immagine</span></div><label class="dropzone" for="frontFile"><strong>＋</strong><span>Seleziona o trascina una foto</span><small>JPG, PNG, WEBP</small><input id="frontFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="thumb-wrap hidden" id="frontThumbWrap"><img id="frontThumb" alt="Anteprima fronte"><button class="text-button" data-clear="front">Rimuovi</button></div></div>
+        <div class="upload-card"><div class="upload-head"><b>RETRO</b><span id="backStatus">Nessuna immagine</span></div><label class="dropzone" for="backFile"><strong>＋</strong><span>Seleziona o trascina una foto</span><small>JPG, PNG, WEBP</small><input id="backFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="thumb-wrap hidden" id="backThumbWrap"><img id="backThumb" alt="Anteprima retro"><button class="text-button" data-clear="back">Rimuovi</button></div></div>
+      </div>
+      <div class="action-row"><button class="button secondary" id="detectAll">Rileva documenti</button><span class="hint" id="globalStatus" aria-live="polite">Il riconoscimento è automatico; i vertici restano modificabili.</span></div>
+    </section>
+
+    <section class="panel editor-panel">
+      <div class="section-title"><span>02</span><div><h2>Correzione e anteprima</h2><p>Verifica i quattro angoli. Per una regolazione precisa apri la foto nell’editor ingrandito.</p></div></div>
+      <div class="adjust-bar" role="group" aria-label="Regolazioni immagine">
+        <div class="adjust-quick"><button type="button" class="button secondary photocopy" id="photocopyMode" aria-pressed="false">Modalità fotocopia</button><button type="button" class="text-button" id="resetAdjust">Colori originali</button></div>
+        <label class="check"><input type="checkbox" id="adjGray"> Scala di grigi</label>
+        <label class="check" title="Rende bianco lo sfondo chiaro e scurisce il testo"><input type="checkbox" id="adjAuto"> Bianchi e neri automatici</label>
+        <label class="range">Contrasto <output id="adjContrastVal">0</output><input type="range" id="adjContrast" min="-50" max="100" step="1" value="0"></label>
+        <label class="range">Luminosità <output id="adjBrightnessVal">0</output><input type="range" id="adjBrightness" min="-50" max="50" step="1" value="0"></label>
+        <label class="check" title="Raggio 3,18 mm, come le tessere CIE, sanitaria e patente"><input type="checkbox" id="adjRounded" checked> Angoli arrotondati</label>
+      </div>
+      <div class="editors">
+        <article class="editor-card"><div class="editor-heading"><b>FRONTE</b><span id="frontConfidence" class="status-pill">In attesa</span></div><div class="canvas-wrap"><canvas id="frontCanvas" width="900" height="600" title="Doppio clic (o tocco) per aprire l’editor ingrandito"></canvas><div class="empty-state" id="frontEmpty">Carica una fotografia del fronte</div></div><div class="editor-tools">
+                    <div class="zoom-tools"><button type="button" class="button secondary enlarge-editor" data-open-editor="front" disabled>Apri editor ingrandito</button><button type="button" class="text-button" data-manual-side="front" disabled>Imposta angoli manualmente</button></div>
+          <div class="corner-tools"><button type="button" class="text-button" data-rotate="front" title="Ruota il documento raddrizzato di 90°">Ruota 90°</button><button type="button" class="text-button" data-redetect="front">Riprova rilevamento</button><button type="button" class="text-button" data-reset="front">Reset angoli</button></div>
+        </div><div class="preview-wrap"><small>DOCUMENTO RADDRIZZATO</small><canvas id="frontPreview" width="860" height="540"></canvas></div></article>
+        <article class="editor-card"><div class="editor-heading"><b>RETRO</b><span id="backConfidence" class="status-pill">In attesa</span></div><div class="canvas-wrap"><canvas id="backCanvas" width="900" height="600" title="Doppio clic (o tocco) per aprire l’editor ingrandito"></canvas><div class="empty-state" id="backEmpty">Carica una fotografia del retro</div></div><div class="editor-tools">
+                    <div class="zoom-tools"><button type="button" class="button secondary enlarge-editor" data-open-editor="back" disabled>Apri editor ingrandito</button><button type="button" class="text-button" data-manual-side="back" disabled>Imposta angoli manualmente</button></div>
+          <div class="corner-tools"><button type="button" class="text-button" data-rotate="back" title="Ruota il documento raddrizzato di 90°">Ruota 90°</button><button type="button" class="text-button" data-redetect="back">Riprova rilevamento</button><button type="button" class="text-button" data-reset="back">Reset angoli</button></div>
+        </div><div class="preview-wrap"><small>DOCUMENTO RADDRIZZATO</small><canvas id="backPreview" width="860" height="540"></canvas></div></article>
+      </div>
+      <div class="queue hidden" id="queueWrap">
+        <div class="queue-head"><div><b>Documenti nel PDF</b><span id="queueCount"></span></div><button type="button" class="text-button" id="clearQueue">Svuota elenco</button></div>
+        <ol id="queueList"></ol>
+        <p class="queue-note">Alla generazione viene aggiunto in coda anche il documento in lavorazione, se completo.</p>
+      </div>
+      <div class="export-row">
+        <div class="export-meta">
+          <div><b>PDF A4</b><p id="exportInfo">Dimensioni reali · margini 10 mm · sfondo bianco</p></div>
+          <label class="filename-field" for="docLabel">Intestazione pagina (facoltativa)<input id="docLabel" type="text" maxlength="90" autocomplete="off" placeholder="es. Mario Rossi – venditore"></label>
+          <label class="filename-field" for="pdfFilename">Nome del file<input id="pdfFilename" type="text" value="documento-A4" maxlength="100" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="export-actions"><button class="button secondary" id="addToQueue" title="Salva questo documento nell’elenco e svuota fronte/retro per il prossimo">Aggiungi e passa al prossimo</button><button class="button primary" id="exportPdf">Genera PDF</button></div>
+      </div>
+    </section>
+    <footer><span>Documenti PDF · versione 0.5.0</span><span>Nessun upload, nessuna API, nessuna AI.</span></footer>
+  </main>
+  <div id="imageEditorModal" class="image-editor-modal" aria-hidden="true">
+    <div class="image-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="imageEditorTitle">
+      <header class="image-editor-header">
+        <div><strong id="imageEditorTitle">Correzione immagine</strong><p id="imageEditorHelp">Trascina i punti numerati per regolare gli angoli. Trascina la foto per spostarti quando è ingrandita.</p></div>
+        <button type="button" id="closeImageEditor" class="modal-close" aria-label="Chiudi editor">×</button>
+      </header>
+      <div id="imageEditorStage" class="image-editor-stage"></div>
+      <div class="image-editor-controls">
+        <button type="button" id="manualUndo" class="text-button hidden" disabled>Annulla ultimo punto</button><button type="button" id="manualRestart" class="text-button hidden">Ricomincia</button>
+        <button type="button" id="modalZoomOut" class="zoom-button" aria-label="Riduci zoom">−</button>
+        <span id="modalZoomValue" class="zoom-value">100%</span>
+        <button type="button" id="modalZoomIn" class="zoom-button" aria-label="Aumenta zoom">+</button>
+        <button type="button" id="modalZoomFit" class="text-button">Adatta</button>
+        <span class="modal-tip">Rotellina/pinch: zoom sul puntatore · trascina: sposta · frecce: rifinisci il punto selezionato · +/−/0: zoom</span>
+        <button type="button" id="closeImageEditorDone" class="button primary">Conferma</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

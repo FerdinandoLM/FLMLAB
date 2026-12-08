@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b">
+  <title>Compilatore bollettini</title>
+  <link rel="stylesheet" href="../../assets/flmlab.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="../../assets/vendor/pdf-lib.min.js"></script>
+  <script defer src="assets/bollettino-data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow"><a class="home-link" href="../">FLMLAB</a> &middot; STRUMENTO LOCALE</div><h1>Compilatore bollettini</h1></div>
+    <span class="privacy"><i></i> Elaborazione sul dispositivo</span>
+  </header>
+  <main class="app-main">
+    <section class="panel">
+      <div class="section-title"><span>01</span><div><h2>Tipo di pagamento</h2><p>Comune di Grammichele: scegli il conto corrente postale di destinazione.</p></div></div>
+      <div class="choice-grid" role="radiogroup">
+        <label class="choice"><input type="radio" name="tipo" value="diritti" checked>
+          <span><b>Diritti di segreteria e istruttoria</b><small>c/c 15892953</small></span></label>
+        <label class="choice"><input type="radio" name="tipo" value="sanzioni">
+          <span><b>Sanzioni</b><small>c/c 13917950</small></span></label>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="section-title"><span>02</span><div><h2>Dati del bollettino</h2><p>Il testo viene scritto in maiuscolo, come richiesto dal modulo.</p></div></div>
+        <div class="form-grid">
+          <label>Importo (€)<input type="text" id="importo" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
+          <label>In lettere<input type="text" id="lettere" readonly tabindex="-1" placeholder="—"></label>
+        </div>
+        <div class="form-grid one"><label>Intestato a<input type="text" id="intestato" value="COMUNE DI GRAMMICHELE" maxlength="68" autocomplete="off"></label></div>
+        <div class="form-grid one"><label>Causale<input type="text" id="causale" maxlength="120" autocomplete="off"></label></div>
+        <div class="form-grid one"><label>Eseguito da (cognome e nome / ragione sociale)<input type="text" id="nominativo" maxlength="48" autocomplete="off"></label></div>
+        <div class="form-grid one"><label>Via / Piazza<input type="text" id="via" maxlength="24" autocomplete="off"></label></div>
+        <div class="form-grid">
+          <label>CAP<input type="text" id="cap" maxlength="5" inputmode="numeric" autocomplete="off"></label>
+          <label>Località<input type="text" id="localita" maxlength="18" autocomplete="off"></label>
+        </div>
+        <div class="action-row">
+          <button class="btn secondary" id="resetBtn" type="button">Svuota dati</button>
+          <span class="hint" id="warn"></span>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="section-title"><span>03</span><div><h2>Anteprima e stampa</h2><p>Il PDF si aggiorna mentre scrivi.</p></div></div>
+        <div class="pdf-wrap"><iframe id="preview" title="Anteprima bollettino"></iframe><div class="pdf-loading" id="pdfLoading">Caricamento…</div></div>
+        <div class="action-row">
+          <button class="btn primary" id="downloadBtn" type="button" disabled>Scarica PDF</button>
+          <button class="btn secondary" id="printBtn" type="button" disabled>Stampa</button>
+          <label class="check"><input type="checkbox" id="editable"> Mantieni campi modificabili</label>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="section-title"><span>04</span><div><h2>Pagamenti PagoPA</h2><p>Collegamenti rapidi ai portali dei comuni.</p></div></div>
+      <div class="link-grid">
+        <a class="link-card" href="https://servizi.comune.caltagirone.ct.it/portal/servizi/pagamenti/nuovo_pagamento_online/25" target="_blank" rel="noopener noreferrer">
+          <span class="pill">PagoPA</span><b>Comune di Caltagirone</b><small>Nuovo pagamento online</small><em>Apri portale ↗</em></a>
+        <a class="link-card" href="https://secure.pmpay.it/pmPortal/PMP80/home/direct?codCompany=PMP80" target="_blank" rel="noopener noreferrer">
+          <span class="pill">PagoPA</span><b>Comune di Mineo</b><small>Pagamento diretto</small><em>Apri portale ↗</em></a>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer"><span>Compilatore bollettini &middot; versione 0.1.0</span><span>Nessun upload, nessuna API, nessuna AI.</span></footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>

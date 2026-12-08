@@ -1,0 +1,11 @@
+CIMaker 0.3.4 - correzione editor ingrandito
+
+INSTALLAZIONE
+1. Fai una copia della cartella /cimaker/ attualmente pubblicata.
+2. Estrai questo archivio mantenendo le directory.
+3. Carica/sovrascrivi index.html, assets/css/style.css e assets/js/app.js.
+4. Puoi lasciare invariato assets/js/opencv-worker.js e assets/vendor/opencv.js.
+5. Riapri CIMaker in una nuova scheda oppure usa una ricarica forzata.
+
+MODIFICA
+L'editor ingrandito usa ora un canvas che occupa tutta l'area di lavoro (viewport). La fotografia viene disegnata all'interno mantenendo le proporzioni. Lo zoom ingrandisce la fotografia dentro il viewport; la parte esterna resta volutamente tagliata e può essere raggiunta trascinando l'immagine. Il canvas si ridimensiona anche quando cambia la finestra.

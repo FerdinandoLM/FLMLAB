@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1d3a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>Video · FLMLAB</title>
+  <link rel="icon" type="image/svg+xml" href="../p7m/assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/flmlab.css">
+  <script defer src="../../assets/vendor/omggif.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow"><a class="home-link" href="../#video">FLMLAB</a> &middot; VIDEO</div><h1 id="toolTitle">Video</h1></div>
+    <span class="privacy"><i></i>Elaborazione sul dispositivo</span>
+  </header>
+  <main class="app-main tool-main">
+    <nav class="tool-switch" id="toolSwitch" aria-label="Altri strumenti video"></nav>
+
+    <section class="panel">
+      <div class="section-title"><span>01</span><div><h2 id="step1Title">Carica i video</h2><p id="toolDesc"></p></div></div>
+      <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Seleziona o trascina i file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <b id="dropLabel">Trascina qui i file o fai clic per sceglierli</b>
+        <small id="acceptHint"></small>
+        <input type="file" id="fileInput" multiple>
+      </div>
+
+      <div class="trim-box hidden" id="trimBox">
+        <video id="trimVideo" controls playsinline preload="metadata"></video>
+        <div class="trim-fields">
+          <div class="row">
+            <label>Inizio (mm:ss o secondi)<input type="text" id="trimStart" value="0:00,0"></label>
+            <button type="button" class="btn ghost small" id="setStartBtn">Usa posizione attuale</button>
+          </div>
+          <div class="row">
+            <label>Fine (mm:ss o secondi)<input type="text" id="trimEnd" value="0:10,0"></label>
+            <button type="button" class="btn ghost small" id="setEndBtn">Usa posizione attuale</button>
+          </div>
+          <label>Modalità taglio
+            <select id="trimMode">
+              <option value="lossless">Senza perdita (veloce, ai fotogrammi chiave)</option>
+              <option value="precise">Preciso al fotogramma (ricodifica H.264)</option>
+            </select>
+          </label>
+          <div class="action-row">
+            <button type="button" class="btn primary" id="runTrimBtn">Taglia video</button>
+            <span class="hint" id="trimInfo"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="opt-grid" id="options"></div>
+      <p class="note" id="toolNote" hidden></p>
+      <p class="note warn" id="codecWarn" hidden>Questo browser non espone le API WebCodecs (richieste per ricodificare video in locale). Usa Chrome, Edge, Safari o Firefox aggiornati su HTTPS o localhost.</p>
+    </section>
+
+    <section class="panel hidden" id="resultsPanel">
+      <div class="section-title"><span>02</span><div><h2>Risultati</h2><p>I video vengono elaborati interamente nel browser e non vengono caricati su alcun server.</p></div></div>
+      <ul class="file-list" id="fileList"></ul>
+      <div class="action-row">
+        <button class="btn primary" id="zipBtn" disabled>Scarica tutto (ZIP)</button>
+        <button class="btn secondary" id="redoBtn">Rielabora con le opzioni attuali</button>
+        <button class="btn secondary" id="clearBtn">Svuota</button>
+        <span class="hint" id="summary"></span>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer"><span>FLMLAB &middot; Strumenti video</span><span>Nessun upload, nessuna API, nessuna AI.</span></footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>

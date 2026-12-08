@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Scansioni PDF</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/flmlab.css">
+  <script defer src="assets/js/warp-core.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow"><a class="home-link" href="../">FLMLAB</a> &middot; STRUMENTO LOCALE</div><h1>Scansioni PDF</h1></div>
+    <span class="privacy"><i></i> Elaborazione sul dispositivo</span>
+  </header>
+  <main>
+    <section class="panel">
+      <div class="section-title"><span>01</span><div><h2>Pagine</h2><p>Carica le foto delle pagine: i bordi del foglio vengono rilevati e raddrizzati automaticamente.</p></div></div>
+      <div class="controls-grid scan-controls">
+        <label>Formato predefinito delle pagine<select id="defaultFormat"><option value="a4">A4 · 210 × 297 mm</option><option value="a3">A3 · 297 × 420 mm</option><option value="orig">Proporzioni della foto</option></select></label>
+        <label>Qualità del PDF<select id="quality"><option value="150">Compatta · 150 dpi</option><option value="200" selected>Standard · 200 dpi</option><option value="300">Alta · 300 dpi</option></select></label>
+        <label class="check-field"><input type="checkbox" id="autoDetect" checked> Rileva i bordi del foglio al caricamento</label>
+      </div>
+      <label class="dropzone big" id="dropzone" for="fileInput"><strong>＋</strong><span>Seleziona o trascina le foto delle pagine</span><small>Più foto insieme · JPG, PNG, WEBP · anche Ctrl+V</small><input id="fileInput" type="file" accept="image/*" multiple></label>
+      <div class="progress hidden" id="progressWrap" role="status" aria-live="polite"><div class="progress-bar"><i id="progressBar"></i></div><span id="progressText"></span></div>
+      <div class="pages-toolbar hidden" id="pagesToolbar">
+        <b id="pagesCount"></b>
+        <div><button type="button" class="text-button" id="sortByName">Ordina per nome file</button><button type="button" class="text-button" id="reverseOrder">Inverti ordine</button><button type="button" class="text-button" id="redetectAll">Rileva di nuovo i bordi</button><button type="button" class="text-button danger" id="removeAll">Rimuovi tutte</button></div>
+      </div>
+      <p class="hint empty-hint" id="emptyHint">Le pagine compaiono qui nell’ordine del PDF. Trascinale per riordinarle (o usa le frecce), clicca una pagina per regolarne gli angoli.</p>
+      <ol class="page-grid" id="pageGrid"></ol>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><span>02</span><div><h2>Aspetto</h2><p>Facoltativo: vale per tutte le pagine, anteprime comprese.</p></div></div>
+      <div class="adjust-bar" role="group" aria-label="Regolazioni immagine">
+        <div class="adjust-quick"><button type="button" class="button secondary photocopy" id="photocopyMode" aria-pressed="false">Modalità fotocopia</button><button type="button" class="text-button" id="resetAdjust">Colori originali</button></div>
+        <label class="check" title="Elimina ombre e zone più scure dovute alla luce: lo sfondo del foglio diventa uniforme"><input type="checkbox" id="adjFlat"> Uniforma illuminazione</label>
+        <label class="check"><input type="checkbox" id="adjGray"> Scala di grigi</label>
+        <label class="check" title="Rende bianco lo sfondo chiaro e scurisce il testo"><input type="checkbox" id="adjAuto"> Bianchi e neri automatici</label>
+        <label class="range">Contrasto <output id="adjContrastVal">0</output><input type="range" id="adjContrast" min="-50" max="100" step="1" value="0"></label>
+        <label class="range">Luminosità <output id="adjBrightnessVal">0</output><input type="range" id="adjBrightness" min="-50" max="50" step="1" value="0"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><span>03</span><div><h2>PDF</h2><p>Ogni foto diventa una pagina, nel formato indicato per ciascuna.</p></div></div>
+      <div class="export-row">
+        <div class="export-meta">
+          <div><b>Contenuto</b><p id="exportInfo">Nessuna pagina pronta</p></div>
+          <label class="filename-field" for="pdfFilename">Nome del file<input id="pdfFilename" type="text" value="documento-scansionato" maxlength="100" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <button class="button primary" id="exportPdf" disabled>Genera PDF</button>
+      </div>
+    </section>
+    <footer><span>Scansioni PDF · versione 0.1.0</span><span>Nessun upload, nessuna API, nessuna AI.</span></footer>
+  </main>
+
+  <div id="editorModal" class="image-editor-modal" aria-hidden="true">
+    <div class="image-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <header class="image-editor-header">
+        <div><strong id="editorTitle">Pagina</strong><p id="editorHelp"></p></div>
+        <div class="editor-nav">
+          <button type="button" id="editorPrev" class="zoom-button" aria-label="Pagina precedente" title="Pagina precedente (PagSu)">‹</button>
+          <button type="button" id="editorNext" class="zoom-button" aria-label="Pagina successiva" title="Pagina successiva (PagGiù)">›</button>
+          <button type="button" id="editorClose" class="modal-close" aria-label="Chiudi editor">×</button>
+        </div>
+      </header>
+      <div class="editor-body">
+        <div id="editorStage" class="image-editor-stage"><canvas id="editorCanvas" width="800" height="600"></canvas></div>
+        <aside class="editor-aside"><small>PAGINA RADDRIZZATA</small><canvas id="editorPreview" width="340" height="480"></canvas><span id="editorFormat"></span></aside>
+      </div>
+      <div class="image-editor-controls">
+        <button type="button" id="edRotate" class="text-button" title="R">Ruota 90°</button>
+        <button type="button" id="edFull" class="text-button">Foto intera</button>
+        <button type="button" id="edDetect" class="text-button">Rileva bordi</button>
+        <button type="button" id="edManual" class="text-button">Ridisegna angoli</button>
+        <button type="button" id="manualUndo" class="text-button hidden" disabled>Annulla ultimo punto</button>
+        <span class="sep"></span>
+        <button type="button" id="zoomOut" class="zoom-button" aria-label="Riduci zoom">−</button>
+        <span id="zoomValue" class="zoom-value">100%</span>
+        <button type="button" id="zoomIn" class="zoom-button" aria-label="Aumenta zoom">+</button>
+        <button type="button" id="zoomFit" class="text-button">Adatta</button>
+        <span class="modal-tip">Rotellina/pinch: zoom · trascina: sposta · frecce: rifinisci · PagSu/PagGiù: pagine</span>
+        <button type="button" id="editorDone" class="button primary">Fatto</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

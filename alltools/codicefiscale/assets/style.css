@@ -1,0 +1,19 @@
+.privacy i{display:inline-block;width:8px;height:8px;background:#53c79a;border-radius:50%;margin-right:7px}
+.mono,.cf-big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#cfIn{text-transform:uppercase;letter-spacing:2px;font-size:16px}
+.luogo-field{position:relative}
+.suggest{position:absolute;z-index:10;left:0;right:0;top:100%;margin:2px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid #d9e0e6;border-radius:8px;box-shadow:0 8px 22px #1c2a3725;max-height:280px;overflow:auto}
+.suggest li{padding:8px 10px;border-radius:5px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;color:#263442;font-weight:400}
+.suggest li:hover,.suggest li.active{background:#eaf0f5}
+.suggest li small{color:#82909d;font-size:11px;white-space:nowrap}
+.suggest li.empty{cursor:default;color:#82909d}
+.luogo-sel{align-self:end;padding-bottom:9px;font-size:13px}
+.luogo-sel small,.result>small{display:block;font-size:9px;letter-spacing:1px;color:#8996a2;margin-bottom:6px}
+.result{border-top:1px solid #edf0f2;margin-top:8px;padding-top:18px}
+.cf-big{font-size:clamp(22px,4.5vw,36px);letter-spacing:3px;font-weight:700;color:#245d86;word-break:break-all}
+.omo{margin-top:18px;font-size:12px}.omo summary{cursor:pointer;font-weight:650;color:#39729d}
+.omo ol{columns:2;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.9}
+.data-table{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:14px 0 0;font-size:13px}
+.data-table dt{color:#71808e;font-size:11px;font-weight:650;padding-top:2px}.data-table dd{margin:0;font-weight:600}
+.data-table dd small{font-weight:400;color:#82909d}
+@media(max-width:560px){.omo ol{columns:1}}

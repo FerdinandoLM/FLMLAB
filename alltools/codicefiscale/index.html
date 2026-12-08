@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>Codice fiscale</title>
+  <link rel="stylesheet" href="../../assets/flmlab.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/luoghi-data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow"><a class="home-link" href="../">FLMLAB</a> &middot; STRUMENTO LOCALE</div><h1>Codice fiscale</h1></div>
+    <span class="privacy"><i></i> Elaborazione sul dispositivo</span>
+  </header>
+  <main class="app-main">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabCalc" aria-selected="true" aria-controls="paneCalc">Calcola codice fiscale</button>
+      <button class="tab" role="tab" id="tabInv" aria-selected="false" aria-controls="paneInv">Calcolo inverso</button>
+    </div>
+
+    <section class="panel" id="paneCalc" role="tabpanel">
+      <div class="section-title"><span>01</span><div><h2>Dati anagrafici</h2><p>Inserisci i dati della persona: il codice viene calcolato automaticamente.</p></div></div>
+      <div class="form-grid">
+        <label>Cognome<input type="text" id="cognome" autocomplete="off" spellcheck="false"></label>
+        <label>Nome<input type="text" id="nome" autocomplete="off" spellcheck="false"></label>
+        <label>Sesso<select id="sesso"><option value="M">Maschio</option><option value="F">Femmina</option></select></label>
+        <label>Data di nascita<input type="date" id="data" min="1850-01-01"></label>
+      </div>
+      <div class="form-grid">
+        <label class="span-2 luogo-field">Comune o stato estero di nascita
+          <input type="search" id="luogo" autocomplete="off" spellcheck="false" placeholder="Digita il nome (es. Grammichele) o il codice catastale">
+          <ul id="luogoList" class="suggest hidden" role="listbox"></ul>
+        </label>
+        <div class="luogo-sel"><small>LUOGO SELEZIONATO</small><b id="luogoSel">&mdash;</b></div>
+      </div>
+      <div class="result" id="resCalc" aria-live="polite">
+        <small>CODICE FISCALE</small>
+        <div class="cf-big" id="cfOut">&mdash;</div>
+        <div class="action-row">
+          <button class="btn primary" id="copyBtn" disabled>Copia</button>
+          <button class="btn secondary" id="resetBtn">Svuota</button>
+          <span class="hint" id="calcHint">Compila tutti i campi.</span>
+        </div>
+        <details class="omo" id="omoBox" hidden>
+          <summary>Varianti per omocodia</summary>
+          <p class="hint">In caso di omocodia (due persone con lo stesso codice) l'Agenzia delle Entrate sostituisce le cifre da destra verso sinistra. Varianti possibili:</p>
+          <ol id="omoList"></ol>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="paneInv" role="tabpanel">
+      <div class="section-title"><span>02</span><div><h2>Calcolo inverso</h2><p>Inserisci un codice fiscale per ricavare sesso, data e luogo di nascita e verificarne la validità.</p></div></div>
+      <div class="form-grid">
+        <label class="span-2">Codice fiscale<input type="text" id="cfIn" maxlength="16" autocomplete="off" spellcheck="false" class="mono" placeholder="RSSMRA80A01E133X"></label>
+      </div>
+      <div id="resInv" class="result" aria-live="polite"><span class="hint">Inserisci 16 caratteri.</span></div>
+    </section>
+  </main>
+  <footer class="app-footer"><span>Codice fiscale &middot; versione 0.1.0</span><span>Nessun upload, nessuna API, nessuna AI.</span></footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>

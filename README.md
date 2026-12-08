@@ -2,7 +2,10 @@
 
 Portale di strumenti web di [FerdinandoLM](https://github.com/FerdinandoLM/).
 
-## Strumenti inclusi
+## Struttura
 
-- **[Estrai file P7M](./p7m/)** (`PHP 8+` / `OpenSSL`) — Estrazione di documenti firmati `.p7m` (CMS/CAdES), supporto buste annidate, download multiplo o ZIP, hash SHA-256, metadati certificato firmatario, script cron di pulizia (`cron-cleanup.php`) ed estensione browser (`Chrome-Extension/`).
-- **[Strumenti Video](./video/)** (`100% client-side`) — Compressore video e Taglia video (lossless o preciso al fotogramma) direttamente nel browser tramite WebCodecs, senza upload su server.
+- **Home pubblica (`/`)**:
+  - [Estrai file P7M](./p7m/) (`PHP 8+` / `OpenSSL`) — Estrazione documenti firmati `.p7m` (CAdES), buste annidate, download multiplo/ZIP, metadati certificato firmatario ed estensione browser.
+  - [Strumenti Video](./video/) (`100% client-side`) — Compressore video e Taglia video direttamente nel browser tramite WebCodecs.
+- **Suite completa ([`alltools/`](./alltools/))**:
+  - Include tutti gli strumenti (`p7m`, `video`, `pdf`, `immagini`, `cimaker`, `docmaker`, `codicefiscale`, `pagamenti`) condividendo le librerie comuni in [`assets/vendor/`](./assets/vendor/).

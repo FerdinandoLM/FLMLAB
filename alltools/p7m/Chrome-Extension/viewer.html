@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P7M Preview</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <span class="brand-icon">P7M</span>
+      <div>
+        <strong id="title">P7M Preview</strong>
+        <small id="subtitle">Estrazione locale nel browser</small>
+        <small class="brand-credit">P7M Extractor di <a href="https://github.com/FerdinandoLM/" target="_blank" rel="noopener noreferrer">FerdinandoLM</a> - FLMLab.com</small>
+      </div>
+    </div>
+    <div class="actions" id="actions">
+      <a class="button primary hidden" id="downloadButton" download>Scarica estratto</a>
+      <button class="button hidden" id="printButton" type="button">Stampa</button>
+      <button class="button" id="openLocalButton" type="button">Apri file locale</button>
+    </div>
+  </header>
+
+  <section class="statusbar hidden" id="statusbar">
+    <span id="typeInfo"></span>
+    <span id="hashInfo"></span>
+    <span id="layerInfo"></span>
+  </section>
+
+  <main id="main">
+    <section class="welcome" id="welcome">
+      <div class="dropzone" id="dropzone">
+        <div class="file-icon">📄</div>
+        <h1>Apri un file P7M</h1>
+        <p>Trascina qui un file <code>.p7m</code> oppure selezionalo dal computer. Il documento viene elaborato localmente e non viene caricato su server esterni.</p>
+        <button class="button primary" id="chooseButton" type="button">Scegli file .p7m</button>
+        <input id="fileInput" type="file" accept=".p7m,application/pkcs7-mime,application/x-pkcs7-mime" hidden>
+      </div>
+    </section>
+
+    <section class="loading hidden" id="loading">
+      <div class="spinner"></div>
+      <h1>Apertura P7M…</h1>
+      <p id="loadingText">Recupero del documento in corso.</p>
+    </section>
+
+    <section class="error hidden" id="errorBox">
+      <h1>Impossibile aprire il P7M</h1>
+      <p id="errorText"></p>
+      <div class="error-actions">
+        <button class="button primary" id="retryButton" type="button">Riprova</button>
+        <button class="button" id="errorLocalButton" type="button">Apri un file locale</button>
+      </div>
+    </section>
+
+    <section class="preview hidden" id="preview"></section>
+  </main>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

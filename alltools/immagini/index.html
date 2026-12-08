@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1d3a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>Immagini · FLMLAB</title>
+  <link rel="icon" type="image/svg+xml" href="../p7m/assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/flmlab.css">
+  <script defer src="../../assets/vendor/pako.min.js"></script>
+  <script defer src="../../assets/vendor/UPNG.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow"><a class="home-link" href="../#immagini">FLMLAB</a> &middot; IMMAGINI</div><h1 id="toolTitle">Immagini</h1></div>
+    <span class="privacy"><i></i>Elaborazione sul dispositivo</span>
+  </header>
+  <main class="app-main tool-main">
+    <nav class="tool-switch" id="toolSwitch" aria-label="Altri strumenti immagini"></nav>
+
+    <section class="panel">
+      <div class="section-title"><span>01</span><div><h2>Carica le immagini</h2><p id="toolDesc"></p></div></div>
+      <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Seleziona o trascina i file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <b>Trascina qui i file o fai clic per sceglierli</b>
+        <small id="acceptHint"></small>
+        <input type="file" id="fileInput" multiple>
+      </div>
+      <div class="opt-grid" id="options"></div>
+      <p class="note" id="toolNote" hidden></p>
+    </section>
+
+    <section class="panel hidden" id="resultsPanel">
+      <div class="section-title"><span>02</span><div><h2>Risultati</h2><p>I file vengono elaborati nel browser e non lasciano il dispositivo.</p></div></div>
+      <ul class="file-list" id="fileList"></ul>
+      <div class="action-row">
+        <button class="btn primary" id="zipBtn" disabled>Scarica tutto (ZIP)</button>
+        <button class="btn secondary" id="redoBtn">Rielabora con le opzioni attuali</button>
+        <button class="btn secondary" id="clearBtn">Svuota</button>
+        <span class="hint" id="summary"></span>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer"><span>FLMLAB &middot; Strumenti immagini</span><span>Nessun upload, nessuna API, nessuna AI.</span></footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>
